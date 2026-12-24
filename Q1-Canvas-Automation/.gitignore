@@ -1,0 +1,28 @@
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Backend dependencies & caches
+backend/node_modules/
+backend/dist/
+backend/__pycache__/
+backend/*.py[cod]
+backend/.venv/
+backend/venv/
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Test artifacts & screenshots
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
+tests/.pytest_cache/
+tests/coverage/
+tests/.cache/

@@ -1,0 +1,21 @@
+# Server dependencies & runtime artifacts
+server/node_modules/
+server/dist/
+server/__pycache__/
+server/*.py[cod]
+server/.venv/
+server/venv/
+server/.env
+server/.env.*
+!server/.env.example
+server/*.sqlite-journal
+server/*.db-journal
+
+# Test artifacts & reports
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/.pytest_cache/
+tests/coverage/
+tests/.coverage
+tests/htmlcov/

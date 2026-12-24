@@ -1,0 +1,11 @@
+{
+  "name": "q3-shadow-dom-automation",
+  "version": "1.0.0",
+  "description": "Q3: Sealed Closed-Boundary Shadow DOM Pathfinding & Accessibility Tree Refactoring",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix frontend start",
+    "test": "npm --prefix tests test",
+    "report": "npm --prefix tests run report"
+  }
+}

@@ -1,0 +1,242 @@
+# Frugal Testing — AI-Native Software Engineer Intern Assignment Submission
+
+> **Status Notice (Before Exporting to PDF):**  
+> - **Nothing in this packet has been uploaded to Google Drive or submitted to Frugal Testing yet.**  
+> - **Section B (Q4–Q20)** and **original assignment submission instructions** were not present in the workspace when this document was generated. Replace all `[INSERT ...]` placeholders and complete Section B before exporting to PDF.
+
+---
+
+## Candidate Information (Q22)
+
+| Field | Entry |
+| --- | --- |
+| **Full Name** | `[INSERT FULL NAME]` |
+| **Email** | `[INSERT EMAIL ADDRESS]` |
+| **Phone / Contact** | `[INSERT PHONE NUMBER OR N/A]` |
+| **LinkedIn** | `[INSERT LINKEDIN URL]` |
+| **Resume** | `[INSERT PUBLIC RESUME LINK]` |
+| **GitHub** | `[INSERT GITHUB PROFILE URL]` |
+| **LeetCode** | `[INSERT LEETCODE PROFILE URL]` |
+| **Portfolio Website** | `[INSERT PORTFOLIO URL OR N/A]` |
+
+---
+
+## Required Submission Links (Placeholders)
+
+| Deliverable | Link Placeholder | Access Setting Reminder |
+| --- | --- | --- |
+| **Q1 Google Drive Folder** (`Q1-Canvas-Automation/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]` | Set to *Anyone with the link — Viewer* |
+| **Q2 Google Drive Folder** (`Q2-API-Replay-Testing/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]` | Set to *Anyone with the link — Viewer* |
+| **Q3 Google Drive Folder** (`Q3-Shadow-DOM-Automation/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]` | Set to *Anyone with the link — Viewer* |
+| **Q23 Video CV Link** | `[INSERT Q23 VIDEO CV LINK]` | Verify public/unlisted playback permissions |
+| **Assignment GitHub Repo (Optional)** | `[INSERT GITHUB REPOSITORY URL]` | Public or accessible to evaluators |
+
+---
+
+# Section A — Practical Engineering Implementations (Q1, Q2, Q3)
+
+## Verified Automated Execution Summary
+
+All practical implementations were audited (`npm audit --audit-level=moderate` -> `0 vulnerabilities` across all 5 dependency trees) and executed against live local Node.js servers after final code edits.
+
+| Question | Implementation | Suite Executed | Passed | Failed | Skipped | Duration |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Q1** | Dynamic HTML5 Canvas + WebSocket Backend | Unit (`node --test unit/backend-core.test.js`) | **6** | 0 | 0 | 537.91 ms |
+| **Q1** | Dynamic HTML5 Canvas + WebSocket Frontend | Playwright E2E (`npx playwright test`) | **11** | 0 | 0 | 26.15 s |
+| **Q2** | Express Mock API + Replay Store | Axios Suite (`node generate-report.js`) | **7** | 0 | 0 | 3374 ms |
+| **Q3** | Web Components + Open/Closed Shadow DOM | Playwright E2E (`npx playwright test`) | **5** | 0 | 0 | 15.45 s |
+| **Total** | **Section A Complete** | **All Post-Audit Suites** | **29** | **0** | **0** | — |
+
+*(Note: Prior to the final error-handling/config audit pass, Q1 and Q3 also passed `--repeat-each=2` flakiness runs: 22/22 in 108.67 s for Q1 and 10/10 in 30.27 s for Q3.)*
+
+---
+
+### Q1 — Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions
+
+- **Folder:** `Q1-Canvas-Automation/`
+- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]`
+- **Architecture & Key Modules:**
+  - **Backend (`backend/src/`):** `server.js` (HTTP + `ws` WebSocket server on `127.0.0.1:4100`), `simulation.js` (moving shapes, drag locks, monotonic `epoch`/`seq`, synthetic fault injection), `networkEmulator.js` (configurable latency, random/deterministic jitter, packet drop/reorder), `stateValidator.js`, `staticServer.js`, `config.js`.
+  - **Frontend (`frontend/js/`):** `canvasRenderer.js` (2D rendering, `logicalToViewport`/`viewportToLogical` projection, simulated repaint stall), `frameSync.js` (`requestAnimationFrame` paint barriers & RGB pixel verification via `getImageData`), `stateManager.js` (monotonic epoch/seq & clock-adjusted frame expiry guards, optimistic drag locks), `mathValidator.js` (rejects `NaN`, `Infinity`, `null`, strings, negative/out-of-bounds geometry), `circuitBreaker.js` (3-state `CLOSED -> OPEN -> HALF_OPEN -> CLOSED` with 3 s sliding failure window), `wsClient.js`, `main.js`.
+  - **Tests (`tests/`):** `unit/backend-core.test.js` (6/6 passed), `specs/canvas-automation.spec.js`, `specs/latency-and-resilience.spec.js`, `specs/malformed-state.spec.js` (11/11 passed under Microsoft Edge headless with zero `waitForTimeout` sleeps).
+- **Verified Artifacts:** `Q1-Canvas-Automation/EXECUTION-REPORT.md`, `Q1-Canvas-Automation/tests/test-results/junit.xml`, `Q1-Canvas-Automation/tests/test-results/results.json`.
+
+---
+
+### Q2 — Cryptographic Replay Testing, Stateful Nonces & Hash-Chain API Chaining
+
+- **Folder:** `Q2-API-Replay-Testing/`
+- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]`
+- **Architecture & Key Modules:**
+  - **Express Server (`server/src/`):** `server.js` (`127.0.0.1:4200`), `routes/transactions.js` (`POST /api/transactions`, `GET /api/transactions/:id`, `PUT /api/transactions/:id`), `cryptoUtils.js` (dynamic `TXN-<uuid>`, 48-hex challenge tokens, canonical `<seq>:<hexSalt>` sequences, recursive canonical JSON SHA-512 body hashing, SHA-512 hash chaining, constant-time `crypto.timingSafeEqual` HMAC-SHA512 verification), `replayStore.js` (tracks `consumedSignatures`, `consumedChallenges`, `usedSalts`, `expectedSequence`, `chainHead`, and `chainLog`), `config.js`.
+  - **Axios Tests (`tests/`):** `api-replay.test.js`, `helpers/clientCrypto.js`, `generate-report.js` — 7/7 tests passed, covering `201` creation & header extraction, chained `PUT` updates (`200`), invalid HMAC / tampered payload (`401`), expired/future timestamps (`401`), exact/case-variant/challenge/salt/sequence/hash-chain replays (`409`), `400`/`404` error handling, and standalone child-process server enforcement across independent Axios clients.
+- **Verified Artifacts:** `Q2-API-Replay-Testing/EXECUTION-REPORT.md`, `Q2-API-Replay-Testing/tests/reports/results.json`.
+
+---
+
+### Q3 — Sealed Closed-Boundary Shadow DOM Pathfinding & Accessibility Tree Refactoring
+
+- **Folder:** `Q3-Shadow-DOM-Automation/`
+- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]`
+- **Architecture & Key Modules:**
+  - **Frontend (`frontend/`):** `server.js` (`127.0.0.1:4300`), `js/components/openWorkspaceShell.js` -> `openFilterPanel.js` -> `openActionCard.js` (3-level nested open Shadow DOM), `js/volatileCss.js` (epoch-scoped randomized CSS classes), `js/components/sealedClosedVault.js` (true `mode: 'closed'` demonstrating `host.shadowRoot === null` and zero direct piercing), `js/components/refactoredClosedWidget.js` (keeps `shadowRoot === null` while exposing `role="region"`, `aria-label`, `ElementInternals`, `delegatesFocus: true`, and named `<slot>` controls), `js/shadowPathfinder.js`.
+  - **Docs & Tests:** `docs/PATHFINDING-AND-REFACTORING.md` (architecture + pseudocode), `tests/helpers/jsShadowLocators.js`, `tests/specs/open-shadow-dom.spec.js`, `tests/specs/closed-shadow-limitation.spec.js` — 5/5 passed using Playwright `1.66.1` supported accessibility APIs (`getByRole`, `getByLabel`, `ariaSnapshot`, `ariaSnapshotJSON`, `toMatchAriaSnapshot`).
+- **Verified Artifacts:** `Q3-Shadow-DOM-Automation/EXECUTION-REPORT.md`, `Q3-Shadow-DOM-Automation/tests/test-results/junit.xml`, `Q3-Shadow-DOM-Automation/tests/test-results/results.json`.
+
+---
+
+# Section B — Technical Questions (Q4–Q20)
+
+> **[PENDING — ACTION REQUIRED BEFORE SUBMISSION]**  
+> `Section-B-Technical-Answers/` currently contains only `.gitkeep` because the original Frugal Testing assignment questions Q4–Q20 (and any embedded log snippets or diagrams) have not been supplied in this workspace.
+>
+> Paste or generate your completed Q4–Q20 Markdown answers (max 150 words per descriptive answer) below before exporting this document to PDF:
+>
+> `[INSERT VERIFIED Q4–Q20 ANSWERS HERE]`
+
+---
+
+# Q21 — Technical Article
+
+**Source File:** `Q21-Technical-Article/Defeating-the-Flakiness-Monster.md`  
+**Verified Word Count:** 1,175 whitespace-delimited words (1,187 alphanumeric tokens; 988 prose-only words — strictly within 750–1,500 words).
+
+## Defeating the Flakiness Monster: A Deep Dive into State Polling, Explicit Synchronizations, and Memory Leak Identifications inside Micro-Frontend Automation
+
+End-to-end test flakiness rarely comes from broken assertions. In modern micro-frontend architectures, tests fail intermittently because the browser runs asynchronous module loading, decentralized state updates, and frame rendering independently of the test runner's timeline. Replacing arbitrary delays with bounded state polling, explicit synchronization barriers, and automated memory leak detection turns flaky suites into deterministic engineering signals.
+
+### Micro-Frontend Automation Architecture
+
+A micro-frontend (MFE) application splits one user interface across a host container (app shell) and multiple independently built remote modules, such as navigation, checkout, or analytics widgets. Unlike a monolith with a single boot sequence, an MFE shell coordinates staggered lifecycles:
+
+1. **Shell Bootstrap:** The container loads routing rules and shared runtime dependencies (for example, Module Federation or import maps).
+2. **Remote Hydration:** Remotes fetch JavaScript chunks, register custom elements or shadow roots, and initialize isolated state stores at different speeds.
+3. **Cross-Boundary Messaging:** Remotes exchange state via `CustomEvent` buses, shared stores, or WebSocket streams without exposing one global readiness promise.
+4. **Mount and Unmount Transitions:** Route navigation tears down one remote and mounts another inside the same long-lived browser context.
+
+From an automation standpoint, an MFE page behaves like a distributed system inside one browser tab. A route change can satisfy `networkidle` before a remote finishes hydrating its Shadow DOM, or a background WebSocket update can shift coordinates mid-click. Reliable automation therefore requires synchronizing on committed state rather than elapsed time.
+
+### Bounded State Polling vs. Fixed Sleeps
+
+The common reaction to timing races is adding fixed sleeps (`waitForTimeout`). Static delays fail in two ways: they slow down every run when hydration is fast, and they still flake under CI CPU contention when rendering takes longer than the fixed wait.
+
+**State polling** replaces blind waiting with short, bounded checks against an observable condition until the target state holds or a timeout expires. Effective polling follows three principles:
+
+- **Poll semantic user contracts:** Assert on accessible roles, `aria-busy="false"`, visible text, or canvas pixels rather than volatile generated CSS classes.
+- **Keep probes side-effect free:** Repeated checks must only read DOM, accessibility, or telemetry state without mutating the application.
+- **Bound retries strictly:** Enforce a timeout or circuit-breaker limit so real regressions fail promptly with clear diagnostics.
+
+```javascript
+async function waitForWidgetReady(page, regionName, timeoutMs = 5000) {
+  const region = page.getByRole('region', { name: regionName });
+  await region.waitFor({ state: 'visible', timeout: timeoutMs });
+
+  await page.waitForFunction(
+    (name) => {
+      const el = document.querySelector(`[role="region"][aria-label="${name}"]`);
+      return Boolean(
+        el &&
+          el.getAttribute('aria-busy') !== 'true' &&
+          el.getAttribute('data-hydrated') === 'true'
+      );
+    },
+    regionName,
+    { timeout: timeoutMs, polling: 'raf' }
+  );
+}
+```
+
+Using `polling: 'raf'` aligns checks with `requestAnimationFrame` paint cycles instead of burning CPU on tight timers.
+
+### Explicit Synchronizations Across Async Boundaries
+
+Polling alone still struggles when UI passes through transient intermediate states, such as an element painting before click handlers bind or a stale WebSocket message arriving after a newer user action. **Explicit synchronization** eliminates these races using deterministic lifecycle boundaries:
+
+1. **Hydration Readiness Signals:** Remotes flip `aria-busy="false"` or emit a custom lifecycle event only after listeners and child components finish mounting.
+2. **Monotonic Sequence Gates:** Streaming remotes tag updates with monotonic `epoch` and `seq` numbers, allowing the UI and test suite to reject stale frames and wait for `paintedSeq >= targetSeq`.
+3. **Browser Paint Commitment:** For Canvas or WebGL views, synchronizing across `requestAnimationFrame` guarantees the GPU frame actually reached the screen before sampling pixels.
+4. **Pre-Action Event Cursors:** Recording a monotonic telemetry cursor *before* clicking prevents races where fast local responses resolve before an async listener attaches.
+
+```javascript
+const cursor = await page.evaluate(() => window.__mfeTelemetry.getCursor());
+await page.getByRole('button', { name: 'Apply Filter' }).click();
+
+await page.waitForFunction(
+  (minSeq) => window.__mfeTelemetry.hasEvent('filter_committed', minSeq),
+  cursor,
+  { timeout: 4000 }
+);
+```
+
+### Identifying Memory Leaks in Micro-Frontend Automation
+
+Because MFEs dynamically mount and unmount independent bundles inside one tab, teardown bugs accumulate silently across long test sessions. Common MFE leak patterns include:
+
+- **Orphaned Global Listeners:** A remote subscribes to `window`, `document`, or an event bus on `mount()` without unsubscribing on `unmount()`.
+- **Uncleaned Timers and Loops:** Background `setInterval`, WebSocket reconnect timers, or `requestAnimationFrame` loops keep closures alive after unmount.
+- **Detached DOM Subtrees:** Retained event callbacks or store selectors prevent garbage collection of removed nodes and Shadow DOM hosts.
+
+Tests can use Chromium DevTools Protocol (CDP) metrics to detect retention trends across repeated mount/unmount cycles after forced garbage collection:
+
+```javascript
+async function sampleMemoryAcrossCycles(page, cycles = 10) {
+  const client = await page.context().newCDPSession(page);
+  await client.send('Performance.enable');
+
+  const samples = [];
+  for (let i = 0; i < cycles; i += 1) {
+    await page.getByRole('tab', { name: 'Analytics Remote' }).click();
+    await page.getByRole('region', { name: 'Analytics Panel' }).waitFor({ state: 'visible' });
+
+    await page.getByRole('tab', { name: 'Overview Shell' }).click();
+    await page.getByRole('region', { name: 'Overview Panel' }).waitFor({ state: 'visible' });
+
+    await client.send('HeapProfiler.collectGarbage');
+    const { metrics } = await client.send('Performance.getMetrics');
+    const read = (name) => metrics.find((m) => m.name === name)?.value ?? 0;
+
+    samples.push({
+      cycle: i + 1,
+      jsHeapBytes: read('JSHeapUsedSize'),
+      domNodes: read('Nodes'),
+      listeners: read('JSEventListeners')
+    });
+  }
+  return samples;
+}
+```
+
+Comparing warmed-up baseline cycles (such as cycles 2–3) against later cycles (8–10) highlights steady growth in `domNodes`, `JSEventListeners`, or post-GC `JSHeapUsedSize` while avoiding false alarms from initial lazy chunk caching.
+
+### Engineering Trade-Offs
+
+- **Polling Frequency vs. CPU Budget:** Aggressive millisecond polling lowers reaction latency but competes with app rendering on shared CI workers. Matching polling to `requestAnimationFrame` or using event-driven barriers protects CPU headroom.
+- **Test Telemetry vs. Coupling:** Lightweight public contracts (`aria-busy`, accessible roles, read-only sequence numbers) avoid brittle selectors without exposing private internal stores. Avoid reaching into unexported framework internals that break during minor library upgrades.
+- **Metric Trends vs. Full Heap Snapshots:** Reading `Performance.getMetrics` adds only a few milliseconds per cycle, making it practical in regular pull-request gates. Full `HeapProfiler.takeHeapSnapshot` captures pinpoint object retainer paths for debugging, but its serialization cost fits scheduled nightly checks better than every commit.
+- **Mocked Isolation vs. Integration Realism:** Stubbing remotes simplifies timing but masks shared-bus races and unmount leaks. Run fast component tests per remote, and reserve MFE integration checks for real shell-to-remote transitions.
+
+### Reliability and Performance
+
+Combining bounded state polling, explicit synchronization barriers, and memory leak probes improves both stability and speed: assertions wait on verified hydration, paint, and sequence state rather than optimistic timers, while removing static sleeps and tracking DOM/listener retention prevents gradual renderer slowdown across long CI suites. Defeating flakiness in micro-frontends requires treating the browser as an asynchronous distributed runtime: wait explicitly on committed state, bound every retry, and verify that every unmounted remote releases its memory cleanly.
+
+---
+
+# Q22 — Portfolio & Live Project Details
+
+**Source File:** `Q22-Portfolio/PORTFOLIO-SUBMISSION.md`
+
+| Project | Source Code URL | Live URL | Highlights |
+| --- | --- | --- | --- |
+| **Assignment Repo (Q1–Q3)** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE DEMO URL OR LOCAL]` | 29/29 automated tests passing across Q1–Q3 |
+| **`[INSERT PROJECT 2 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
+| **`[INSERT PROJECT 3 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
+
+---
+
+# Q23 — Video CV Submission & Script Reference
+
+**Source File:** `Q23-Video-CV/VIDEO-CV-SCRIPT.md`  
+**Verified Script Length:** 338 spoken words (~2.41 minutes at ~140 wpm)  
+**Video CV Link:** `[INSERT Q23 VIDEO CV LINK]`
+
+*(Note: Verify the four `[Prompt 1]`–`[Prompt 4]` headers and `[INSERT ...]` placeholders in `Q23-Video-CV/VIDEO-CV-SCRIPT.md` against the exact Q23 wording in your assignment PDF before recording.)*

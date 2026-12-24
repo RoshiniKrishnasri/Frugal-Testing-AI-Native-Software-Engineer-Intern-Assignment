@@ -1,0 +1,17 @@
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Test artifacts & browser reports
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
+tests/.pytest_cache/
+tests/coverage/
+tests/.cache/

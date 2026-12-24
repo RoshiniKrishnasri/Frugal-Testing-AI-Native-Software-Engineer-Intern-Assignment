@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-24T03:29:21.420Z",
+  "nodeVersion": "v22.19.0",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "durationMs": 3374,
+  "tests": [
+    {
+      "name": "POST /api/transactions creates transaction and returns dynamic ID, challenge, timestamp, salt sequence, and genesis chain hash in headers",
+      "status": "PASS",
+      "durationMs": 119.93
+    },
+    {
+      "name": "valid chained PUT updates advance SHA-512 hash-chain, rotate challenges, and pass cryptographic audit",
+      "status": "PASS",
+      "durationMs": 21.52
+    },
+    {
+      "name": "rejects invalid HMAC-SHA512 signature and tampered payload with 401 Unauthorized without consuming challenge",
+      "status": "PASS",
+      "durationMs": 18.17
+    },
+    {
+      "name": "rejects expired and future-skewed timestamps with 401 Unauthorized",
+      "status": "PASS",
+      "durationMs": 15.85
+    },
+    {
+      "name": "rejects duplicate authenticated replay requests and reused salts/challenges/sequences with 409 Conflict",
+      "status": "PASS",
+      "durationMs": 26.43
+    },
+    {
+      "name": "returns meaningful 400 and 404 HTTP status codes for invalid inputs, missing headers, and unknown IDs",
+      "status": "PASS",
+      "durationMs": 23.2
+    },
+    {
+      "name": "enforces stateful replay protection inside standalone server process across independent Axios clients",
+      "status": "PASS",
+      "durationMs": 1177.78
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "q3-shadow-dom-frontend",
+  "version": "1.0.0",
+  "description": "Custom Web Components frontend demonstrating Nested Open Shadow DOM, Closed Shadow DOM limitations, volatile CSS classes, and Accessibility Tree Refactoring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "q3-shadow-dom-tests",
+  "version": "1.0.0",
+  "description": "Playwright accessibility and shadow-boundary test suite for Q3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "q1-canvas-automation-backend",
+  "version": "1.0.0",
+  "description": "Node.js HTTP and WebSocket backend for Q1 Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

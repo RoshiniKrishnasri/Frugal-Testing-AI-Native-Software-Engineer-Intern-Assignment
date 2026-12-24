@@ -1,0 +1,16 @@
+{
+  "name": "q1-canvas-automation-tests",
+  "version": "1.0.0",
+  "description": "Playwright automation suite for Q1 Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:unit": "node --test unit/*.test.js",
+    "test:all": "node --test unit/*.test.js && playwright test",
+    "report": "playwright show-report playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q3 — Shadow DOM Pathfinding &amp; Accessibility Tree Refactoring</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Q3 Shadow DOM &amp; Accessibility Automation Lab</h1>
+        <p class="subtitle">
+          Nested Open Shadow Roots, Volatile CSS Classes, Sealed Closed Boundaries &amp; Accessibility Refactoring
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <span id="css-epoch-badge" class="badge" data-testid="css-epoch-badge">CSS Epoch: 1</span>
+        <button id="regen-classes-btn" class="btn btn-primary" type="button">
+          Regenerate Dynamic CSS Classes
+        </button>
+        <button id="run-pathfinder-btn" class="btn" type="button">
+          Run JS Shadow Pathfinder
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- 1. Nested Open Shadow DOM (3 levels deep) with volatile dynamic CSS classes -->
+      <section class="panel" aria-label="Nested Open Shadow DOM Lab">
+        <div class="panel-header">
+          <h2>1. Nested Open Shadow DOM (Depth 3)</h2>
+          <span class="tag tag-open">mode: "open"</span>
+        </div>
+        <p class="desc">
+          Three nested custom elements with runtime-randomized CSS class names. Naive CSS selectors break on
+          regeneration; Playwright role/label locators and recursive JS shadow traversal continue working.
+        </p>
+        <open-workspace-shell id="open-shell"></open-workspace-shell>
+      </section>
+
+      <!-- 2. Sealed Closed Shadow DOM (Unrefactored) demonstrating real boundary limits -->
+      <section class="panel" aria-label="Sealed Closed Shadow DOM Limitation Lab">
+        <div class="panel-header">
+          <h2>2. Sealed Closed Shadow DOM (Limitation Demo)</h2>
+          <span class="tag tag-closed">mode: "closed"</span>
+        </div>
+        <p class="desc">
+          Uses <code>attachShadow({ mode: 'closed' })</code> without storing or exposing <code>shadowRoot</code>.
+          <code>host.shadowRoot === null</code>, recursive JS traversal stops at the host, and Playwright locators
+          cannot directly pierce internal nodes.
+        </p>
+        <sealed-closed-vault id="sealed-vault"></sealed-closed-vault>
+
+        <div class="divider"></div>
+
+        <!-- 3. Accessibility Tree Refactoring over a Closed Shadow Host -->
+        <div class="panel-header">
+          <h2>3. Accessibility-Refactored Closed Component</h2>
+          <span class="tag tag-refactored">closed + ARIA refactored</span>
+        </div>
+        <p class="desc">
+          Internal shadow root remains strictly <code>mode: 'closed'</code> (<code>shadowRoot === null</code>),
+          while <code>ElementInternals</code>, <code>delegatesFocus: true</code>, and accessible named
+          <code>&lt;slot&gt;</code> projections expose semantic controls to Playwright accessibility APIs.
+        </p>
+        <refactored-closed-widget id="refactored-widget" aria-label="Refactored Key Rotation Control">
+          <div slot="controls" class="slotted-controls">
+            <label for="rotation-reason-input" class="sr-label">Key Rotation Reason</label>
+            <input
+              id="rotation-reason-input"
+              type="text"
+              placeholder="e.g. Scheduled rotation"
+              aria-label="Key Rotation Reason"
+            />
+            <button id="rotate-key-btn" type="button">Rotate Vault Key</button>
+          </div>
+          <div slot="status" role="status" aria-live="polite" id="refactored-status">
+            Vault Key Status: Ready (Generation 0)
+          </div>
+        </refactored-closed-widget>
+      </section>
+    </main>
+
+    <section class="diagnostics-section" aria-label="Pathfinding Diagnostics">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Live JS Shadow Pathfinder &amp; Volatile Class Telemetry</h2>
+          <span id="blocked-count-badge" class="badge badge-warn" data-testid="blocked-count">
+            Blocked Closed Boundaries: 0
+          </span>
+        </div>
+        <div class="diag-grid">
+          <div>
+            <h3>Discovered Open Shadow Tree &amp; Closed Stops</h3>
+            <pre id="pathfinder-output" class="code-box" data-testid="pathfinder-output"></pre>
+          </div>
+          <div>
+            <h3>Generated Volatile CSS Class Map</h3>
+            <pre id="volatile-class-output" class="code-box" data-testid="volatile-class-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

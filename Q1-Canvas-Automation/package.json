@@ -1,0 +1,13 @@
+{
+  "name": "q1-canvas-automation",
+  "version": "1.0.0",
+  "description": "Q1: Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "test:unit": "npm --prefix tests run test:unit",
+    "test:e2e": "npm --prefix tests test",
+    "test": "npm --prefix tests run test:all",
+    "report": "npm --prefix tests run report"
+  }
+}
