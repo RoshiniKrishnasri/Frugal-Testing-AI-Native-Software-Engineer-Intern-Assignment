@@ -1,38 +1,32 @@
 # Final Assignment Submission Checklist
 
-> **Current Status:** Local code, tests, reports, Q21 article, Q22 template, and Q23 script are prepared locally. **Nothing has been uploaded to Google Drive, recorded, exported to PDF, or submitted yet.**
+> **Current Status:** All Section A projects (Q1–Q3), Section B answers (Q4–Q20), Q21 article, Q1–Q3 Google Drive folder uploads, and Q22/Q23 templates are compiled in `FINAL-SUBMISSION-DOCUMENT.md`. **The final PDF has NOT been exported or submitted yet because Q23 video recording and several optional/personal Q22 fields remain pending.**
 
 ---
 
-## 1. Automated Verification Status (Verified Locally)
+## 1. Completed & Verified Items
 
-- [x] **Q1 Source Code & Config Verified:** Backend, Frontend, `.env.example`, Playwright tests (`Q1-Canvas-Automation/`)
-- [x] **Q1 Reports Verified:** `6/6` unit tests + `11/11` Playwright E2E tests passed (`Q1-Canvas-Automation/EXECUTION-REPORT.md`, `tests/test-results/junit.xml`)
-- [x] **Q2 Source Code & Config Verified:** Express server, HMAC-SHA512, replay store, hash chain, `.env.example` (`Q2-API-Replay-Testing/`)
-- [x] **Q2 Reports Verified:** `7/7` Axios API tests passed (`Q2-API-Replay-Testing/EXECUTION-REPORT.md`, `tests/reports/results.json`)
-- [x] **Q3 Source Code & Config Verified:** Nested open Shadow DOM, volatile CSS, closed Shadow DOM limitation, ARIA-refactored widget, `.env.example` (`Q3-Shadow-DOM-Automation/`)
-- [x] **Q3 Reports Verified:** `5/5` Playwright accessibility tests passed (`Q3-Shadow-DOM-Automation/EXECUTION-REPORT.md`, `tests/test-results/junit.xml`)
-- [x] **Cross-Project Audit Verified:** `FINAL-VALIDATION-REPORT.md` (`29/29` tests passed, `0` npm vulnerabilities)
-- [x] **Section B (Q4–Q20) Verified:** Complete technical answers saved in `Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md` and compiled in `FINAL-SUBMISSION-DOCUMENT.md`
-- [x] **Q21 Article Verified:** `Q21-Technical-Article/Defeating-the-Flakiness-Monster.md` (**1,175** whitespace words; target **750–1,500**)
-- [x] **Q22 Portfolio Details Populated:** Full Name, Email, LinkedIn, Resume link, and GitHub profile/repo populated in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` and `FINAL-SUBMISSION-DOCUMENT.md` (Phone omitted from public repo; LeetCode, Location, and optional personal projects remain placeholders)
-- [x] **Q23 Video Script Ready:** `Q23-Video-CV/VIDEO-CV-SCRIPT.md` (**338** spoken words, ~**2.41 min** at 140 wpm)
+- [x] **Q1 Source Code, Tests & Drive Link Verified:** `6/6` unit tests + `11/11` Playwright E2E tests (`17 passed, 0 failed`) — Drive Folder: https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM
+- [x] **Q2 Source Code, Tests & Drive Link Verified:** `7/7` Axios API replay tests (`7 passed, 0 failed`), JSON + HTML reports (`tests/reports/index.html`) — Drive Folder: https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ
+- [x] **Q3 Source Code, Tests & Drive Link Verified:** `5/5` Playwright accessibility tests (`5 passed, 0 failed`) — Drive Folder: https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE
+- [x] **Cross-Project Validation Verified:** `FINAL-VALIDATION-REPORT.md` (`29/29` tests passed, `0` npm vulnerabilities)
+- [x] **Section B (Q4–Q20) Verified:** Complete answers (79–126 words each, <=150 words) in `Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md` and `FINAL-SUBMISSION-DOCUMENT.md`
+- [x] **Q21 Technical Article Verified:** `Q21-Technical-Article/Defeating-the-Flakiness-Monster.md` (**1,175** whitespace words; target **750–1,500**)
+- [x] **Q22 Portfolio Details Partially Populated:** Full Name, Email, LinkedIn, Resume link, GitHub profile/repo, and Q1–Q3 Drive folder links populated in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` and `FINAL-SUBMISSION-DOCUMENT.md`
+- [x] **Q23 Video CV Script Ready:** `Q23-Video-CV/VIDEO-CV-SCRIPT.md` (338 spoken words, ~2m 25s at 140 wpm)
 - [x] **GitHub Repository Connected:** `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment`
 
 ---
 
-## 2. Manual Gaps & Pending Candidate Actions (Required Before Submission)
+## 2. Remaining Candidate Tasks (Required Before PDF Export & Submission)
 
-- [ ] **Verify Original Assignment Submission Rules:** Cross-check the original Frugal Testing assignment PDF for exact PDF file naming, submission form/email/portal rules, and exact Q23 question wording.
-- [ ] **Complete Remaining Q22 & Private PDF Fields:** Add LeetCode URL, City/Country, and optional personal projects in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` / `FINAL-SUBMISSION-DOCUMENT.md`, and insert your phone number only into the local copy right before exporting the PDF (do not commit phone number to GitHub).
-- [ ] **Upload Q1, Q2, and Q3 Folders to Google Drive (Do NOT include `node_modules/` unless requested; include source code, READMEs, tests, and execution reports):**
-  - [ ] Upload `Q1-Canvas-Automation/` -> set sharing to *Anyone with the link (Viewer)* -> paste URL into `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]`
-  - [ ] Upload `Q2-API-Replay-Testing/` -> set sharing to *Anyone with the link (Viewer)* -> paste URL into `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]`
-  - [ ] Upload `Q3-Shadow-DOM-Automation/` -> set sharing to *Anyone with the link (Viewer)* -> paste URL into `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]`
-- [ ] **Record & Upload Q23 Video CV (2–3 Minutes):**
-  - [ ] Personalize `[INSERT ...]` placeholders and confirm `[Prompt 1]`–`[Prompt 4]` match the assignment PDF
-  - [ ] Record video (~2:15–2:50 runtime) and upload to Drive/Loom/YouTube -> verify playback in incognito browser -> paste URL into `[INSERT Q23 VIDEO CV LINK]`
-- [ ] **Export Final PDF:**
-  - [ ] Export `FINAL-SUBMISSION-DOCUMENT.md` to PDF (for example via VS Code Markdown PDF, Pandoc, or browser Print-to-PDF) once all placeholders and Section B answers are populated
-  - [ ] Open the exported PDF and verify every clickable link (`Q1`, `Q2`, `Q3` Drive folders, `Q23` video link, `Q22` resume/portfolio links) works in an incognito window
-- [ ] **Submit Final Application:** Submit via the official channel specified in the assignment PDF before the deadline.
+- [ ] **Verify Original Assignment Submission Rules:** Cross-check the original Frugal Testing assignment PDF for exact PDF file naming, portal/form rules, and exact Q23 prompt wording.
+- [ ] **Complete Missing Q22 Placeholders:** Fill `[INSERT ...]` fields for **LeetCode URL**, **City/Country**, **Portfolio Website** (or `N/A`), and optional **Personal Technical Projects** (Projects 2 & 3) in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` and `FINAL-SUBMISSION-DOCUMENT.md`.
+- [ ] **Verify Q1–Q3 Google Drive Permissions:** Confirm all three Drive folders (`Q1`, `Q2`, `Q3`) and the Resume Drive link are set to *Anyone with the link — Viewer* in an incognito browser.
+- [ ] **Personalize, Record & Upload Q23 Video CV:**
+  - [ ] Fill the 2 remaining `[INSERT ...]` placeholders in `Q23-Video-CV/VIDEO-CV-SCRIPT.md` (your current degree/role and one real skill/project) and check `[Prompt 1]`–`[Prompt 4]` against the assignment PDF
+  - [ ] Record the 2–3 minute video, upload it, verify incognito playback, and replace `[INSERT Q23 VIDEO CV LINK]` in `FINAL-SUBMISSION-DOCUMENT.md` and `Q23-Video-CV/VIDEO-CV-SCRIPT.md`
+- [ ] **Add Private Phone Number & Export PDF:**
+  - [ ] Replace `[INSERT PHONE NUMBER — add only in private PDF]` locally right before exporting (keep omitted from public GitHub commits)
+  - [ ] Update the top Status Notice and export `FINAL-SUBMISSION-DOCUMENT.md` to PDF
+  - [ ] Verify every link in the exported PDF opens properly before submitting via the official Frugal Testing channel

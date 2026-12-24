@@ -28,6 +28,7 @@ test.describe('Q1 Latency, Stale Frames, Repaint Stalls & Circuit Breaker', () =
     await waitForAppReady(page);
     const resetSnap = await resetSceneAndWait(page, request);
 
+    const cursor = await getEventCursor(page);
     await configureServer(request, {
       baseLatencyMs: 120,
       jitterMs: 110,
@@ -35,14 +36,18 @@ test.describe('Q1 Latency, Stale Frames, Repaint Stalls & Circuit Breaker', () =
       tickIntervalMs: 50
     });
 
-    const stalePromise = waitForTelemetryEvent(page, 'stale_dropped', 6000);
-    await page.evaluate(
-      async ({ minEpoch, minSeq }) => {
-        await window.Q1CanvasApp.waitForNextPaint({ minEpoch, minSeq, timeoutMs: 6000 });
-      },
-      { minEpoch: resetSnap.epoch, minSeq: resetSnap.seq + 4 }
-    );
-    const staleEvent = await stalePromise;
+    const [staleEvent] = await Promise.all([
+      waitForTelemetryEvent(page, 'stale_dropped', {
+        sinceSeq: cursor,
+        timeoutMs: 6000
+      }),
+      page.evaluate(
+        async ({ minEpoch, minSeq }) => {
+          await window.Q1CanvasApp.waitForNextPaint({ minEpoch, minSeq, timeoutMs: 6000 });
+        },
+        { minEpoch: resetSnap.epoch, minSeq: resetSnap.seq + 4 }
+      )
+    ]);
     expect(staleEvent.type).toBe('stale_dropped');
 
     const telemetry = await page.evaluate(() => window.Q1CanvasApp.getTelemetry());

@@ -1,8 +1,8 @@
 # Frugal Testing — AI-Native Software Engineer Intern Assignment Submission
 
 > **Status Notice (Before Exporting to PDF):**
-> - **Nothing in this packet has been uploaded to Google Drive or submitted to Frugal Testing yet.**
-> - **Section B (Q4–Q20) is complete.** Original assignment submission instructions and candidate-specific placeholders still require verification before export.
+> - **Completed & Linked:** Q1, Q2, and Q3 Google Drive folders (with source code + workflow demos), verified local test reports, Section B (Q4–Q20), and Q21 technical article.
+> - **Remaining Before PDF Export & Final Submission:** Verify exact Q23 prompts, record and upload Q23 Video CV, fill remaining Q22 placeholders (`LeetCode`, `Portfolio`, optional personal projects), insert your phone number only into your local copy right before exporting the PDF, and verify all links in an incognito browser.
 
 ---
 
@@ -23,13 +23,13 @@
 
 ## Required Submission Links (Placeholders)
 
-| Deliverable | Link Placeholder | Access Setting Reminder |
+| Deliverable | Link / Placeholder | Access Setting Reminder |
 | --- | --- | --- |
-| **Q1 Google Drive Folder** (`Q1-Canvas-Automation/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]` | Set to *Anyone with the link — Viewer* |
-| **Q2 Google Drive Folder** (`Q2-API-Replay-Testing/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]` | Set to *Anyone with the link — Viewer* |
-| **Q3 Google Drive Folder** (`Q3-Shadow-DOM-Automation/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]` | Set to *Anyone with the link — Viewer* |
+| **Q1 Google Drive Folder** (`Q1-Canvas-Automation/`) | https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM | Set to *Anyone with the link — Viewer* |
+| **Q2 Google Drive Folder** (`Q2-API-Replay-Testing/`) | https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ | Set to *Anyone with the link — Viewer* |
+| **Q3 Google Drive Folder** (`Q3-Shadow-DOM-Automation/`) | https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE | Set to *Anyone with the link — Viewer* |
 | **Q23 Video CV Link** | `[INSERT Q23 VIDEO CV LINK]` | Verify public/unlisted playback permissions |
-| **Assignment GitHub Repo (Optional)** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | Public or accessible to evaluators |
+| **Assignment GitHub Repo** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | Public or accessible to evaluators |
 
 ---
 
@@ -54,7 +54,9 @@ All practical implementations were audited (`npm audit --audit-level=moderate` -
 ### Q1 — Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions
 
 - **Folder:** `Q1-Canvas-Automation/`
-- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]`
+- **Google Drive Folder (Complete Source Code + Workflow Demonstration Video):**
+  https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM
+- **Test Results:** 17 passed, 0 failed (6 unit tests + 11 Playwright tests).
 - **Architecture & Key Modules:**
   - **Backend (`backend/src/`):** `server.js` (HTTP + `ws` WebSocket server on `127.0.0.1:4100`), `simulation.js` (moving shapes, drag locks, monotonic `epoch`/`seq`, synthetic fault injection), `networkEmulator.js` (configurable latency, random/deterministic jitter, packet drop/reorder), `stateValidator.js`, `staticServer.js`, `config.js`.
   - **Frontend (`frontend/js/`):** `canvasRenderer.js` (2D rendering, `logicalToViewport`/`viewportToLogical` projection, simulated repaint stall), `frameSync.js` (`requestAnimationFrame` paint barriers & RGB pixel verification via `getImageData`), `stateManager.js` (monotonic epoch/seq & clock-adjusted frame expiry guards, optimistic drag locks), `mathValidator.js` (rejects `NaN`, `Infinity`, `null`, strings, negative/out-of-bounds geometry), `circuitBreaker.js` (3-state `CLOSED -> OPEN -> HALF_OPEN -> CLOSED` with 3 s sliding failure window), `wsClient.js`, `main.js`.
@@ -66,18 +68,22 @@ All practical implementations were audited (`npm audit --audit-level=moderate` -
 ### Q2 — Cryptographic Replay Testing, Stateful Nonces & Hash-Chain API Chaining
 
 - **Folder:** `Q2-API-Replay-Testing/`
-- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]`
+- **Google Drive Folder (Complete Source Code + Workflow Demonstration Video):**
+  https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ
+- **Test Results:** 7 passed, 0 failed.
 - **Architecture & Key Modules:**
   - **Express Server (`server/src/`):** `server.js` (`127.0.0.1:4200`), `routes/transactions.js` (`POST /api/transactions`, `GET /api/transactions/:id`, `PUT /api/transactions/:id`), `cryptoUtils.js` (dynamic `TXN-<uuid>`, 48-hex challenge tokens, canonical `<seq>:<hexSalt>` sequences, recursive canonical JSON SHA-512 body hashing, SHA-512 hash chaining, constant-time `crypto.timingSafeEqual` HMAC-SHA512 verification), `replayStore.js` (tracks `consumedSignatures`, `consumedChallenges`, `usedSalts`, `expectedSequence`, `chainHead`, and `chainLog`), `config.js`.
   - **Axios Tests (`tests/`):** `api-replay.test.js`, `helpers/clientCrypto.js`, `generate-report.js` — 7/7 tests passed, covering `201` creation & header extraction, chained `PUT` updates (`200`), invalid HMAC / tampered payload (`401`), expired/future timestamps (`401`), exact/case-variant/challenge/salt/sequence/hash-chain replays (`409`), `400`/`404` error handling, and standalone child-process server enforcement across independent Axios clients.
-- **Verified Artifacts:** `Q2-API-Replay-Testing/EXECUTION-REPORT.md`, `Q2-API-Replay-Testing/tests/reports/results.json`.
+- **Verified Artifacts:** `Q2-API-Replay-Testing/EXECUTION-REPORT.md`, `Q2-API-Replay-Testing/tests/reports/results.json`, `Q2-API-Replay-Testing/tests/reports/index.html`.
 
 ---
 
 ### Q3 — Sealed Closed-Boundary Shadow DOM Pathfinding & Accessibility Tree Refactoring
 
 - **Folder:** `Q3-Shadow-DOM-Automation/`
-- **Google Drive Folder Link:** `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]`
+- **Google Drive Folder (Complete Source Code + Workflow Demonstration Video):**
+  https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE
+- **Test Results:** 5 passed, 0 failed.
 - **Architecture & Key Modules:**
   - **Frontend (`frontend/`):** `server.js` (`127.0.0.1:4300`), `js/components/openWorkspaceShell.js` -> `openFilterPanel.js` -> `openActionCard.js` (3-level nested open Shadow DOM), `js/volatileCss.js` (epoch-scoped randomized CSS classes), `js/components/sealedClosedVault.js` (true `mode: 'closed'` demonstrating `host.shadowRoot === null` and zero direct piercing), `js/components/refactoredClosedWidget.js` (keeps `shadowRoot === null` while exposing `role="region"`, `aria-label`, `ElementInternals`, `delegatesFocus: true`, and named `<slot>` controls), `js/shadowPathfinder.js`.
   - **Docs & Tests:** `docs/PATHFINDING-AND-REFACTORING.md` (architecture + pseudocode), `tests/helpers/jsShadowLocators.js`, `tests/specs/open-shadow-dom.spec.js`, `tests/specs/closed-shadow-limitation.spec.js` — 5/5 passed using Playwright `1.66.1` supported accessibility APIs (`getByRole`, `getByLabel`, `ariaSnapshot`, `ariaSnapshotJSON`, `toMatchAriaSnapshot`).
@@ -354,9 +360,21 @@ Combining bounded state polling, explicit synchronization barriers, and memory l
 
 **Source File:** `Q22-Portfolio/PORTFOLIO-SUBMISSION.md`
 
-| Project | Source Code URL | Live URL | Highlights |
+### Candidate Profile Summary
+
+- **Full Name:** `Gaddam Roshini Krishna Sri`
+- **Email:** `roshinikrishnasri@gmail.com`
+- **LinkedIn:** `https://www.linkedin.com/in/roshini-krishnasri/`
+- **Resume:** `https://drive.google.com/file/d/1Cbn2MjCbxQ-bFZ9lgX5pVQDEWc0Fs8o8/view?usp=sharing`
+- **GitHub:** `https://github.com/RoshiniKrishnasri`
+- **LeetCode:** `[INSERT LEETCODE PROFILE URL]`
+- **Portfolio Website:** `[INSERT PORTFOLIO URL OR N/A]`
+
+### Technical Projects
+
+| Project | Source Code URL | Live / Drive Folder Link | Highlights |
 | --- | --- | --- | --- |
-| **Assignment Repo (Q1–Q3)** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | `[INSERT LIVE DEMO URL OR LOCAL]` | 29/29 automated tests passing across Q1–Q3 |
+| **Assignment Repo (Q1–Q3)** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | Q1: https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM<br>Q2: https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ<br>Q3: https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE | 29/29 automated tests passing across Q1–Q3 (`17` Q1, `7` Q2, `5` Q3) |
 | **`[INSERT PROJECT 2 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
 | **`[INSERT PROJECT 3 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
 
@@ -367,5 +385,11 @@ Combining bounded state polling, explicit synchronization barriers, and memory l
 **Source File:** `Q23-Video-CV/VIDEO-CV-SCRIPT.md`  
 **Verified Script Length:** 338 spoken words (~2.41 minutes at ~140 wpm)  
 **Video CV Link:** `[INSERT Q23 VIDEO CV LINK]`
+
+### Video CV Outline (4 Questions)
+1. **Introduction & Background:** Candidate intro (`Roshini Krishnasri`), degree/current role placeholder, and full-stack / automation engineering focus.
+2. **Why AI-Native Software Engineering & Frugal Testing:** Shifting from brittle selectors and fixed timers to observable, resilient automation.
+3. **Practical Problem-Solving Walkthrough (Q1–Q3):** Summary of Canvas rAF sync & circuit breaker (Q1), HMAC-SHA512 & replay hash chaining (Q2), and open vs. closed Shadow DOM accessibility refactoring (Q3).
+4. **Strengths, Learning Mindset & Closing:** Systematic debugging, modular code backed by real tests, and a `[INSERT ONE REAL SKILL OR PERSONAL PROJECT]` placeholder.
 
 *(Note: Verify the four `[Prompt 1]`–`[Prompt 4]` headers and `[INSERT ...]` placeholders in `Q23-Video-CV/VIDEO-CV-SCRIPT.md` against the exact Q23 wording in your assignment PDF before recording.)*

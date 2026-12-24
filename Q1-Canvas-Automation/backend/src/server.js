@@ -68,8 +68,13 @@ export function createCanvasServer(options = {}) {
   }
 
   function broadcastRaw(rawString, dispatchOptions = {}) {
-    for (const ws of clients.keys()) {
-      network.dispatch(rawString, simulation.config, (payload) => rawSend(ws, payload), dispatchOptions);
+    for (const [ws, clientMeta] of clients.entries()) {
+      network.dispatch(
+        rawString,
+        simulation.config,
+        (payload) => rawSend(ws, payload),
+        { ...dispatchOptions, clientKey: clientMeta.id }
+      );
     }
   }
 
@@ -151,9 +156,13 @@ export function createCanvasServer(options = {}) {
       if (req.method === 'POST' && pathname === '/api/config') {
         const body = await readJsonBody(req);
         const prevInterval = simulation.config.tickIntervalMs;
+        const prevDetJitter = simulation.config.deterministicJitter;
         const result = simulation.updateConfig(body);
         if (result.config.tickIntervalMs !== prevInterval) {
           restartTickLoop();
+        }
+        if (result.config.deterministicJitter && !prevDetJitter) {
+          network.resetDeterministicIndices();
         }
         broadcastImmediate({
           type: 'config_updated',
@@ -329,15 +338,14 @@ export function createCanvasServer(options = {}) {
       }
     });
 
-    ws.on('error', () => {
+    const cleanupClient = () => {
       simulation.releaseClientLocks(clientId);
+      network.removeClient(clientId);
       clients.delete(ws);
-    });
+    };
 
-    ws.on('close', () => {
-      simulation.releaseClientLocks(clientId);
-      clients.delete(ws);
-    });
+    ws.on('error', cleanupClient);
+    ws.on('close', cleanupClient);
   });
 
   wss.on('error', (err) => {
@@ -367,9 +375,10 @@ export function createCanvasServer(options = {}) {
     }
     network.clearPending();
     for (const ws of clients.keys()) {
-      ws.close();
+      ws.terminate();
     }
     await new Promise((resolve) => wss.close(resolve));
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   }
 

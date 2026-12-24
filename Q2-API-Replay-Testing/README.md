@@ -41,7 +41,10 @@ Optional environment variables are documented in [server/.env.example](./server/
 cd server && npm install
 cd ../tests && npm install
 cd ..
-npm start       # Starts Express server on http://127.0.0.1:4200
-npm test        # Runs Axios automated suite
-npm run test:report
+npm start         # Starts Express server + landing page on http://127.0.0.1:4200
+npm test          # Runs Axios automated suite (node --test)
+npm run test:report  # Generates tests/reports/results.json and tests/reports/index.html
+npm run report    # Opens the Q2 HTML report in your browser
 ```
+
+> **Note:** Q2 is an Express + Axios API test suite (`node --test`), not a Playwright browser suite, so `npx playwright show-report` does not apply here—use `npm run test:report` and open [tests/reports/index.html](./tests/reports/index.html) instead.

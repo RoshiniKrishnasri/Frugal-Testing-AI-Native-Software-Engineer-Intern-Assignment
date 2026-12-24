@@ -44,13 +44,21 @@ test('frontend mathValidator rejects malformed mathematical snapshots', () => {
   assert.equal(validateStateSnapshot(badOob).valid, false);
 });
 
-test('networkEmulator computes deterministic latency/jitter and records drop stats', () => {
+test('networkEmulator computes deterministic latency/jitter independently per client and records drop stats', () => {
   const emulator = new NetworkEmulator();
   const config = { baseLatencyMs: 100, jitterMs: 50, deterministicJitter: true, dropProbability: 0, reorderProbability: 0 };
   const d1 = emulator.computeDelayMs(config);
   const d2 = emulator.computeDelayMs(config);
   assert.equal(d1, 150);
   assert.equal(d2, 60);
+
+  // Two concurrent clients must each get the full alternating sequence (never split odd/even slots)
+  assert.equal(emulator.computeDelayMs(config, 'client-a'), 150);
+  assert.equal(emulator.computeDelayMs(config, 'client-b'), 150);
+  assert.equal(emulator.computeDelayMs(config, 'client-a'), 60);
+  assert.equal(emulator.computeDelayMs(config, 'client-b'), 60);
+  emulator.removeClient('client-a');
+  emulator.removeClient('client-b');
 
   const droppedResult = emulator.dispatch(
     '{"test":true}',
@@ -59,6 +67,9 @@ test('networkEmulator computes deterministic latency/jitter and records drop sta
   );
   assert.equal(droppedResult.dropped, true);
   assert.equal(emulator.getStats().dropped, 1);
+  emulator.resetStats();
+  assert.equal(emulator.getStats().dropped, 0);
+  assert.equal(emulator.computeDelayMs(config, 'client-a'), 150);
   emulator.clearPending();
 });
 

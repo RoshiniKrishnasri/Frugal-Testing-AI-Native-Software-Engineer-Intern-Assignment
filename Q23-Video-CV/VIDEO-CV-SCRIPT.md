@@ -2,7 +2,7 @@
 
 > **Important Note on Assignment Questions:** The original Frugal Testing assignment document containing the exact wording of the four Q23 Video CV prompts was not provided in this workspace. To avoid inventing questions or personal background details, the script below is structured around **four standard Video CV sections** (`[Prompt 1]`–`[Prompt 4]`) and includes `[INSERT ...]` placeholders for your personal background, plus concrete technical talking points strictly matching Q1–Q3 in this repository. Before recording, verify that each section header aligns with the exact four questions in your assignment PDF.
 
-**Estimated Speaking Pace:** ~135–145 words per minute (~2 minutes 40 seconds for ~375 spoken words).
+**Estimated Speaking Pace:** ~140 words per minute (338 spoken words = ~2 minutes 25 seconds — right in the 2–3 minute target).
 
 ---
 

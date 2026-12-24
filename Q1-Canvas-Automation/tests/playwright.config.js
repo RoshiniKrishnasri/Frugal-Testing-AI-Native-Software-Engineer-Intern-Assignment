@@ -12,7 +12,9 @@ const hasLocalChrome =
 const resolvedChannel =
   process.env.PW_CHANNEL || (hasLocalChrome ? 'chrome' : hasLocalEdge ? 'msedge' : undefined);
 
-const port = Number(process.env.PORT || 4100);
+// Use isolated port 4101 by default so tests never collide with or share WebSocket
+// clients with a manually started demo server on 4100 unless BASE_URL/PORT is set.
+const port = Number(process.env.PORT || 4101);
 const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -41,6 +43,7 @@ export default defineConfig({
   webServer: {
     command: 'node ../backend/src/server.js',
     url: `${baseURL}/health`,
+    env: { ...process.env, PORT: String(port) },
     reuseExistingServer: !process.env.CI,
     timeout: 15_000
   }

@@ -24,6 +24,10 @@
 ### Project 1 — Assignment Repository (Q1–Q3 Implementations)
 
 - **Repository Link:** `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment`
+- **Google Drive Folders (Source Code + Workflow Demonstration Videos):**
+  - **Q1 (`Q1-Canvas-Automation/`):** https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM
+  - **Q2 (`Q2-API-Replay-Testing/`):** https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ
+  - **Q3 (`Q3-Shadow-DOM-Automation/`):** https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE
 - **Live Demo URL (if deployed):** `[INSERT LIVE DEMO URL OR "Local Demonstration (see README)"]`
 - **Summary of Verified Implementations in This Repo:**
   - **Q1 (`Q1-Canvas-Automation/`):** Dynamic HTML5 Canvas + Node.js WebSocket server with configurable latency/jitter, `requestAnimationFrame` pixel color synchronization, stale-frame/epoch filtering, malformed math state validation, and 3-state circuit breaker (`6` unit tests + `11` Playwright E2E tests).
@@ -52,6 +56,9 @@
 | --- | --- | --- |
 | Portfolio / Personal Site | `[INSERT LIVE URL]` | `[ ] Yes` |
 | Assignment GitHub Repository | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | `[ ] Yes` |
+| Q1 Google Drive Folder | `https://drive.google.com/drive/folders/19xtebJ3bvdSWdMXev7qtKHh4R_8-kxYM` | `[ ] Anyone with link` |
+| Q2 Google Drive Folder | `https://drive.google.com/drive/folders/1KbOZE_rpisi-O_yGtnQsMMWbUDY3UGgZ` | `[ ] Anyone with link` |
+| Q3 Google Drive Folder | `https://drive.google.com/drive/folders/1B142ACUlI0gpPUeaR2Oh74XHe6oFLhQE` | `[ ] Anyone with link` |
 | Deployed Project 1 | `[INSERT LIVE URL]` | `[ ] Yes` |
 | Deployed Project 2 | `[INSERT LIVE URL]` | `[ ] Yes` |
 | Resume Share Link | `https://drive.google.com/file/d/1Cbn2MjCbxQ-bFZ9lgX5pVQDEWc0Fs8o8/view?usp=sharing` | `[ ] Public / Anyone with link` |
