@@ -10,7 +10,7 @@
 | --- | --- |
 | **Full Name** | `Gaddam Roshini Krishna Sri` |
 | **Email** | `roshinikrishnasri@gmail.com` |
-| **Location** | `[INSERT CITY, COUNTRY]` |
+| **Location** | `[Banglore,India]` |
 | **LinkedIn** | `https://www.linkedin.com/in/roshini-krishnasri/` |
 | **Resume (PDF / Drive / Hosted Link)** | `https://drive.google.com/file/d/1Cbn2MjCbxQ-bFZ9lgX5pVQDEWc0Fs8o8/view?usp=sharing` |
 | **GitHub** | `https://github.com/RoshiniKrishnasri` |
