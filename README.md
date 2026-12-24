@@ -51,4 +51,4 @@ FrugalTesting-AI-Native-Software-Engineer-Assignment/
 - [x] **Q21** — Technical article written (`Q21-Technical-Article/Defeating-the-Flakiness-Monster.md`).
 - [x] **Q22** — Portfolio submission template prepared (`Q22-Portfolio/PORTFOLIO-SUBMISSION.md`).
 - [x] **Q23** — Video CV script prepared (`Q23-Video-CV/VIDEO-CV-SCRIPT.md`).
-- [ ] Section B technical answers (`Section-B-Technical-Answers/` — pending Q4–Q20 assignment text).
+- [x] Section B technical answers (`Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md` — Q4–Q20 complete).

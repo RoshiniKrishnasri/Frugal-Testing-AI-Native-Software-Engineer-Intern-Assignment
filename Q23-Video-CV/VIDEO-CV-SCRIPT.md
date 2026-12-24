@@ -10,7 +10,7 @@
 
 ### [Prompt 1 — Introduction & Background (~30 seconds)]
 
-Hello, my name is `[INSERT FULL NAME]`. I am `[INSERT YOUR CURRENT ROLE / DEGREE & INSTITUTION — e.g., a final-year Computer Science student]` applying for the AI-Native Software Engineer Intern role at Frugal Testing. My core focus is building full-stack web applications and designing automated testing systems that remain reliable under real-world asynchronous conditions.
+Hello, my name is Roshini Krishnasri. I am `[INSERT YOUR CURRENT ROLE / DEGREE & INSTITUTION — e.g., a final-year Computer Science student]` applying for the AI-Native Software Engineer Intern role at Frugal Testing. My core focus is building full-stack web applications and designing automated testing systems that remain reliable under real-world asynchronous conditions.
 
 ### [Prompt 2 — Why AI-Native Software Engineering & Frugal Testing (~35 seconds)]
 

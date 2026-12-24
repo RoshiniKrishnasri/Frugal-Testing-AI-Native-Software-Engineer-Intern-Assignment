@@ -10,12 +10,12 @@
 
 | Field | Entry |
 | --- | --- |
-| **Full Name** | `[INSERT FULL NAME]` |
-| **Email** | `[INSERT EMAIL ADDRESS]` |
-| **Phone / Contact** | `[INSERT PHONE NUMBER OR N/A]` |
-| **LinkedIn** | `[INSERT LINKEDIN URL]` |
-| **Resume** | `[INSERT PUBLIC RESUME LINK]` |
-| **GitHub** | `[INSERT GITHUB PROFILE URL]` |
+| **Full Name** | `Gaddam Roshini Krishna Sri` |
+| **Email** | `roshinikrishnasri@gmail.com` |
+| **Phone / Contact** | `[INSERT PHONE NUMBER — add only in private PDF]` |
+| **LinkedIn** | `https://www.linkedin.com/in/roshini-krishnasri/` |
+| **Resume** | `https://drive.google.com/file/d/1Cbn2MjCbxQ-bFZ9lgX5pVQDEWc0Fs8o8/view?usp=sharing` |
+| **GitHub** | `https://github.com/RoshiniKrishnasri` |
 | **LeetCode** | `[INSERT LEETCODE PROFILE URL]` |
 | **Portfolio Website** | `[INSERT PORTFOLIO URL OR N/A]` |
 
@@ -29,7 +29,7 @@
 | **Q2 Google Drive Folder** (`Q2-API-Replay-Testing/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]` | Set to *Anyone with the link — Viewer* |
 | **Q3 Google Drive Folder** (`Q3-Shadow-DOM-Automation/`) | `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q3]` | Set to *Anyone with the link — Viewer* |
 | **Q23 Video CV Link** | `[INSERT Q23 VIDEO CV LINK]` | Verify public/unlisted playback permissions |
-| **Assignment GitHub Repo (Optional)** | `[INSERT GITHUB REPOSITORY URL]` | Public or accessible to evaluators |
+| **Assignment GitHub Repo (Optional)** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | Public or accessible to evaluators |
 
 ---
 
@@ -356,7 +356,7 @@ Combining bounded state polling, explicit synchronization barriers, and memory l
 
 | Project | Source Code URL | Live URL | Highlights |
 | --- | --- | --- | --- |
-| **Assignment Repo (Q1–Q3)** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE DEMO URL OR LOCAL]` | 29/29 automated tests passing across Q1–Q3 |
+| **Assignment Repo (Q1–Q3)** | `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment` | `[INSERT LIVE DEMO URL OR LOCAL]` | 29/29 automated tests passing across Q1–Q3 |
 | **`[INSERT PROJECT 2 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
 | **`[INSERT PROJECT 3 TITLE]`** | `[INSERT GITHUB REPO URL]` | `[INSERT LIVE PROJECT URL]` | `[INSERT ARCHITECTURE & TESTING SUMMARY]` |
 

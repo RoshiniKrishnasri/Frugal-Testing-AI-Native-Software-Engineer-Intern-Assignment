@@ -13,17 +13,18 @@
 - [x] **Q3 Source Code & Config Verified:** Nested open Shadow DOM, volatile CSS, closed Shadow DOM limitation, ARIA-refactored widget, `.env.example` (`Q3-Shadow-DOM-Automation/`)
 - [x] **Q3 Reports Verified:** `5/5` Playwright accessibility tests passed (`Q3-Shadow-DOM-Automation/EXECUTION-REPORT.md`, `tests/test-results/junit.xml`)
 - [x] **Cross-Project Audit Verified:** `FINAL-VALIDATION-REPORT.md` (`29/29` tests passed, `0` npm vulnerabilities)
+- [x] **Section B (Q4–Q20) Verified:** Complete technical answers saved in `Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md` and compiled in `FINAL-SUBMISSION-DOCUMENT.md`
 - [x] **Q21 Article Verified:** `Q21-Technical-Article/Defeating-the-Flakiness-Monster.md` (**1,175** whitespace words; target **750–1,500**)
-- [x] **Q22 Portfolio Template Ready:** `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` (placeholders verified, zero fabricated URLs/data)
+- [x] **Q22 Portfolio Details Populated:** Full Name, Email, LinkedIn, Resume link, and GitHub profile/repo populated in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` and `FINAL-SUBMISSION-DOCUMENT.md` (Phone omitted from public repo; LeetCode, Location, and optional personal projects remain placeholders)
 - [x] **Q23 Video Script Ready:** `Q23-Video-CV/VIDEO-CV-SCRIPT.md` (**338** spoken words, ~**2.41 min** at 140 wpm)
+- [x] **GitHub Repository Connected:** `https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment`
 
 ---
 
 ## 2. Manual Gaps & Pending Candidate Actions (Required Before Submission)
 
-- [ ] **Complete Section B (Q4–Q20):** Provide/write answers into `Section-B-Technical-Answers/` (currently contains only `.gitkeep` because the original Q4–Q20 questions were not supplied in this workspace) and paste them into `FINAL-SUBMISSION-DOCUMENT.md`.
 - [ ] **Verify Original Assignment Submission Rules:** Cross-check the original Frugal Testing assignment PDF for exact PDF file naming, submission form/email/portal rules, and exact Q23 question wording.
-- [ ] **Fill Q22 Portfolio Details:** Replace every `[INSERT ...]` placeholder in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` and `FINAL-SUBMISSION-DOCUMENT.md` with your real Full Name, LinkedIn, Resume, GitHub, LeetCode, Technical Projects, and Live Project URLs.
+- [ ] **Complete Remaining Q22 & Private PDF Fields:** Add LeetCode URL, City/Country, and optional personal projects in `Q22-Portfolio/PORTFOLIO-SUBMISSION.md` / `FINAL-SUBMISSION-DOCUMENT.md`, and insert your phone number only into the local copy right before exporting the PDF (do not commit phone number to GitHub).
 - [ ] **Upload Q1, Q2, and Q3 Folders to Google Drive (Do NOT include `node_modules/` unless requested; include source code, READMEs, tests, and execution reports):**
   - [ ] Upload `Q1-Canvas-Automation/` -> set sharing to *Anyone with the link (Viewer)* -> paste URL into `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q1]`
   - [ ] Upload `Q2-API-Replay-Testing/` -> set sharing to *Anyone with the link (Viewer)* -> paste URL into `[INSERT GOOGLE DRIVE FOLDER LINK FOR Q2]`
