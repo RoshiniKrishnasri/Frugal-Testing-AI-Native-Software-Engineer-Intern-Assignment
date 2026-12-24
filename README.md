@@ -49,6 +49,6 @@ FrugalTesting-AI-Native-Software-Engineer-Assignment/
 - [x] **Q2** — Cryptographic Replay Testing, Stateful Nonces & Hash-Chain API Chaining implemented and verified.
 - [x] **Q3** — Sealed Closed-Boundary Shadow DOM Pathfinding & Accessibility Tree Refactoring implemented and verified.
 - [x] **Q21** — Technical article written (`Q21-Technical-Article/Defeating-the-Flakiness-Monster.md`).
-- [x] **Q22** — Portfolio submission template prepared (`Q22-Portfolio/PORTFOLIO-SUBMISSION.md`).
+- [x] **Q22** — Static portfolio website (`Q22-Portfolio/index.html`) & submission details (`Q22-Portfolio/PORTFOLIO-SUBMISSION.md`).
 - [x] **Q23** — Video CV script prepared (`Q23-Video-CV/VIDEO-CV-SCRIPT.md`).
 - [x] Section B technical answers (`Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md` — Q4–Q20 complete).

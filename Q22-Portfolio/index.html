@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaddam Roshini Krishna Sri — Software &amp; Automation Engineering Portfolio</title>
+    <meta
+      name="description"
+      content="Technical portfolio of Gaddam Roshini Krishna Sri showcasing Q1–Q3 full-stack and Playwright/Axios automation engineering projects."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Home">
+          <span class="brand-mark">RK</span>
+          <span class="brand-text">Roshini Krishnasri</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#writing">Writing</a>
+          <a href="#placeholders">Setup</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+            Light Mode
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">AI-Native Software &amp; Quality Automation Portfolio</span>
+            <h1 id="candidate-name">Gaddam Roshini Krishna Sri</h1>
+            <p id="candidate-headline" class="lead"></p>
+            <p id="candidate-bio" class="sublead"></p>
+
+            <div class="meta-chips" id="meta-chips" aria-label="Candidate metadata"></div>
+
+            <div class="cta-row" id="hero-links"></div>
+          </div>
+
+          <aside class="hero-panel" aria-label="Verified Assignment Results">
+            <div class="panel-top">
+              <span class="panel-title">Verified Execution Evidence</span>
+              <span class="status-dot">29 / 29 Passing</span>
+            </div>
+            <div class="metrics-grid" id="metrics-grid"></div>
+            <p class="panel-note">
+              Every metric above comes directly from executed test suites in this repository
+              (<code>FINAL-VALIDATION-REPORT.md</code>). Missing personal links remain clearly marked as
+              placeholders.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Engineering Projects</h2>
+              <p class="section-sub">
+                Verified full-stack systems and test automation suites with source repositories and workflow videos.
+              </p>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+              <button class="filter-btn active" data-filter="all" type="button">All (3)</button>
+              <button class="filter-btn" data-filter="browser" type="button">Browser Automation</button>
+              <button class="filter-btn" data-filter="api" type="button">API &amp; Security</button>
+              <button class="filter-btn" data-filter="architecture" type="button">Architecture</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+
+          <div class="placeholder-projects-wrap">
+            <div class="subsection-head">
+              <h3>Additional Personal Project Slots (Optional Placeholders)</h3>
+              <span class="pill-placeholder">Edit in <code>site-data.js</code></span>
+            </div>
+            <div class="placeholder-grid" id="placeholder-projects-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Technical Stack &amp; Capabilities</h2>
+              <p class="section-sub">Technologies and engineering patterns demonstrated across Q1–Q21.</p>
+            </div>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Writing -->
+      <section id="writing" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Technical Writing &amp; Architecture Review</h2>
+              <p class="section-sub">Long-form engineering deep dive (Q21) and scenario analyses (Q4–Q20).</p>
+            </div>
+          </div>
+
+          <div class="writing-grid">
+            <article class="card writing-card" id="q21-card"></article>
+            <article class="card writing-card">
+              <span class="card-kicker">Section B (Q4–Q20)</span>
+              <h3>17 Software &amp; AI Quality Engineering Analyses</h3>
+              <p>
+                Concise architectural critiques and mitigation designs covering cascading multi-agent drift,
+                GC/microtask starvation, SQL injection prompt guardrails, connection pool sizing, zero-trust MCP
+                tool schemas, distributed trace correlation, and closed-loop observability.
+              </p>
+              <div class="card-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/RoshiniKrishnasri/Frugal-Testing-AI-Native-Software-Engineer-Intern-Assignment/blob/main/Section-B-Technical-Answers/SECTION-B-Q4-TO-Q20.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Read Q4–Q20 on GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setup / Placeholders -->
+      <section id="placeholders" class="section section-alt">
+        <div class="container">
+          <div class="card setup-card">
+            <div class="section-head compact">
+              <div>
+                <h2>Portfolio Completion &amp; Deployment Checklist</h2>
+                <p class="section-sub">
+                  Before publishing via GitHub Pages, update the placeholder values in <code>Q22-Portfolio/site-data.js</code>.
+                </p>
+              </div>
+              <span class="pill-placeholder">Zero Fabricated Data</span>
+            </div>
+            <ul class="checklist" id="setup-checklist"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Gaddam Roshini Krishna Sri · Q22 Portfolio</span>
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+    </footer>
+
+    <!-- Architecture Details Modal -->
+    <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span id="modal-code" class="card-kicker"></span>
+            <h3 id="modal-title"></h3>
+          </div>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="Close details">Close</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

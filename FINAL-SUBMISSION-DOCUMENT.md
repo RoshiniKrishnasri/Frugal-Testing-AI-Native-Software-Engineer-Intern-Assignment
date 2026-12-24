@@ -358,7 +358,7 @@ Combining bounded state polling, explicit synchronization barriers, and memory l
 
 # Q22 — Portfolio & Live Project Details
 
-**Source File:** `Q22-Portfolio/PORTFOLIO-SUBMISSION.md`
+**Source Files:** `Q22-Portfolio/index.html` (static portfolio site) & `Q22-Portfolio/PORTFOLIO-SUBMISSION.md`
 
 ### Candidate Profile Summary
 
